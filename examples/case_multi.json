@@ -1,0 +1,46 @@
+{
+  "facts": {
+    "R-1": {
+      "claim_eligibility": true,
+      "item_present": true,
+      "return_reason": "new_config_block",
+      "segment": "SEG-1",
+      "eligibility_source": "at_claim"
+    },
+    "R-2": {
+      "claim_eligibility": false,
+      "item_present": true,
+      "return_reason": "new_config_block",
+      "included_exemption": {
+        "name": "EX-2",
+        "part_of_reservation": true,
+        "confirmed_at": "2026-12-04"
+      }
+    },
+    "R-3": {
+      "claim_eligibility": true,
+      "item_present": true,
+      "return_reason": "cabinet_lock_fault",
+      "segment": "SEG-3"
+    }
+  },
+  "slots": [
+    {"slot": "PA-1", "cabinet": "practice-a", "category": "synthetic", "available": true},
+    {"slot": "PB-1", "cabinet": "practice-b", "category": "synthetic", "available": true},
+    {"slot": "PC-1", "cabinet": "practice-c", "category": "synthetic", "available": true}
+  ],
+  "operations": [
+    {"op": "claim", "reservation": "R-1"},
+    {"op": "return", "reservation": "R-1", "return_slip": {"reason": "new_config_block"}},
+    {"op": "adjudicate", "reservation": "R-1"},
+    {"op": "relief", "reservation": "R-1", "pupil": "S-1", "category": "synthetic", "cabinet": "practice-a", "as_of": "2026-12-02"},
+    {"op": "check_in", "reservation": "R-1", "stage": "practice-a", "cabinet": "practice-a", "as_of": "2026-12-02"},
+    {"op": "claim", "reservation": "R-2"},
+    {"op": "return", "reservation": "R-2", "return_slip": {"reason": "new_config_block"}},
+    {"op": "adjudicate", "reservation": "R-2"},
+    {"op": "relief", "reservation": "R-2", "pupil": "S-2", "category": "synthetic", "cabinet": "practice-b", "as_of": "2026-12-05"},
+    {"op": "claim", "reservation": "R-3"},
+    {"op": "return", "reservation": "R-3", "return_slip": {"reason": "cabinet_lock_fault"}},
+    {"op": "adjudicate", "reservation": "R-3"}
+  ]
+}

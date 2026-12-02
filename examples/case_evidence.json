@@ -1,0 +1,42 @@
+{
+  "facts": {
+    "E-DEL": {
+      "claim_eligibility": true,
+      "item_present": true,
+      "return_reason": "new_config_block",
+      "segment": "SEG-DEL",
+      "eligibility_source": "at_claim"
+    },
+    "E-KEEP": {
+      "claim_eligibility": false,
+      "item_present": true,
+      "return_reason": "new_config_block",
+      "included_exemption": {
+        "name": "EX-KEEP",
+        "part_of_reservation": true,
+        "confirmed_at": "2026-12-03"
+      }
+    }
+  },
+  "slots": [
+    {"slot": "PD-1", "cabinet": "practice-del", "category": "synthetic", "available": true},
+    {"slot": "PK-1", "cabinet": "practice-keep", "category": "synthetic", "available": true}
+  ],
+  "operations": [
+    {"op": "claim", "reservation": "E-DEL"},
+    {"op": "return", "reservation": "E-DEL", "return_slip": {"reason": "new_config_block"}},
+    {"op": "delete", "reservation": "E-DEL", "attachment": "id-attachment", "as_of": "2026-11-30"},
+    {"op": "adjudicate", "reservation": "E-DEL"},
+    {"op": "relief", "reservation": "E-DEL", "pupil": "S-DEL", "category": "synthetic", "cabinet": "practice-del", "as_of": "2026-11-30"},
+    {"op": "check_in", "reservation": "E-DEL", "stage": "practice-del", "cabinet": "practice-del", "as_of": "2026-11-30"},
+
+    {"op": "claim", "reservation": "E-KEEP"},
+    {"op": "return", "reservation": "E-KEEP", "return_slip": {"reason": "new_config_block"}},
+    {"op": "custody", "reservation": "E-KEEP", "checked_in_on": "2026-11-30", "keep_days": 4, "authorized": true, "substance": {"copy": "review-copy"}},
+    {"op": "reverify", "reservation": "E-KEEP", "as_of": "2026-12-03", "exception": "EX-KEEP"},
+    {"op": "adjudicate", "reservation": "E-KEEP"},
+    {"op": "relief", "reservation": "E-KEEP", "pupil": "S-KEEP", "category": "synthetic", "cabinet": "practice-keep", "as_of": "2026-12-03"},
+    {"op": "check_in", "reservation": "E-KEEP", "stage": "practice-keep", "cabinet": "practice-keep", "as_of": "2026-12-03"},
+    {"op": "purge", "as_of": "2026-12-04"}
+  ]
+}

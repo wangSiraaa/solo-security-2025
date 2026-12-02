@@ -1,12 +1,23 @@
 {
-  "revision": "sample-2",
+  "revision": "sample-3",
   "settings": {
     "caption_mode": {"owner": "desk", "kind": "text", "default": "plain"},
     "show_owner": {"owner": "records", "kind": "boolean", "default": false},
-    "keep_days": {"owner": "custody", "kind": "integer", "default": 5}
+    "keep_days": {"owner": "custody", "kind": "integer", "default": 5},
+    "borrow_category": {"owner": "practice", "kind": "text", "default": "synthetic"}
   },
   "stages": {
     "practice": {"caption_mode": "compact", "keep_days": 2},
-    "showroom": {}
+    "showroom": {},
+    "locked-practice": {"caption_mode": "compact", "keep_days": 2, "borrow_category": "synthetic"},
+    "open-practice": {"caption_mode": "plain", "keep_days": 4, "borrow_category": "synthetic"}
+  },
+  "records": {
+    "R-2001": {
+      "stage": "practice",
+      "override": {"borrow_category": "synthetic"},
+      "segment": "SEG-2001",
+      "return_slip": {"reason": "new_config_block", "item": "synthetic-exercise", "returned": true}
+    }
   }
 }

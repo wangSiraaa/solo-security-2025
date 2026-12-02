@@ -1,0 +1,22 @@
+{
+  "facts": {
+    "R-2001": {
+      "claim_eligibility": true,
+      "item_present": true,
+      "return_reason": "new_config_block",
+      "segment": "SEG-2001",
+      "eligibility_source": "at_claim"
+    }
+  },
+  "slots": [
+    {"slot": "P-1", "cabinet": "practice", "category": "synthetic", "available": true},
+    {"slot": "P-2", "cabinet": "other-cabinet", "category": "synthetic", "available": true}
+  ],
+  "operations": [
+    {"op": "claim", "reservation": "R-2001"},
+    {"op": "return", "reservation": "R-2001", "return_slip": {"reason": "new_config_block"}},
+    {"op": "adjudicate", "reservation": "R-2001"},
+    {"op": "relief", "reservation": "R-2001", "pupil": "S-01", "category": "synthetic", "cabinet": "practice", "as_of": "2026-12-02"},
+    {"op": "check_in", "reservation": "R-2001", "stage": "practice", "cabinet": "practice", "as_of": "2026-12-02"}
+  ]
+}
